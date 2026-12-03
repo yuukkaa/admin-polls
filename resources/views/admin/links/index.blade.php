@@ -14,6 +14,21 @@
     </div>
 </div>
 
+@if($poll->isDraft())
+    <div class="alert alert-warning" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div>
+            <strong>Опрос находится в статусе «Черновик».</strong> Пока он не опубликован, короткие ссылки открываются с ошибкой <code>404</code> (согласно ТЗ).
+        </div>
+        @can('changeStatus', $poll)
+            <form method="POST" action="{{ route('admin.polls.status', $poll) }}" style="margin: 0;">
+                @csrf
+                <input type="hidden" name="status" value="published">
+                <button type="submit" class="btn btn-sm btn-success">Опубликовать опрос</button>
+            </form>
+        @endcan
+    </div>
+@endif
+
 @if($errors->any())
     <div class="alert alert-danger">
         @foreach($errors->all() as $error)
@@ -98,8 +113,8 @@
                         @endif
                     </td>
                     @if(auth()->user()->isAdmin())
-                        <td>
-                            <div class="actions">
+                        <td style="white-space: nowrap;">
+                            <div class="actions" style="flex-wrap: nowrap;">
                                 <form method="POST" action="{{ route('admin.links.toggle', $link) }}">
                                     @csrf
                                     <button type="submit" class="btn btn-sm btn-outline">

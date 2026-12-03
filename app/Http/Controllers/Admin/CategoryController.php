@@ -17,7 +17,7 @@ class CategoryController extends Controller
 
         $categories = Category::query()
             ->withCount('polls')
-            ->orderBy('title')
+            ->orderBy('id')
             ->get();
 
         return view('admin.categories.index', compact('categories'));
