@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\PollController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,5 +28,15 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
         Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
         Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+        Route::get('/polls', [PollController::class, 'index'])->name('polls.index');
+        Route::get('/polls/trashed', [PollController::class, 'trashed'])->name('polls.trashed');
+        Route::get('/polls/create', [PollController::class, 'create'])->name('polls.create');
+        Route::post('/polls', [PollController::class, 'store'])->name('polls.store');
+        Route::get('/polls/{poll}/edit', [PollController::class, 'edit'])->name('polls.edit');
+        Route::put('/polls/{poll}', [PollController::class, 'update'])->name('polls.update');
+        Route::delete('/polls/{poll}', [PollController::class, 'destroy'])->name('polls.destroy');
+        Route::post('/polls/{poll}/copy', [PollController::class, 'copy'])->name('polls.copy');
+        Route::post('/polls/{poll}/status', [PollController::class, 'changeStatus'])->name('polls.status');
     });
 });
