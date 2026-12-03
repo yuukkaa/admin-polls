@@ -1,58 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Admin Polls — система управления публичными опросами (Вариант №2)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Веб-приложение на Laravel для создания и администрирования публичных опросов, сбора анонимных ответов по коротким ссылкам, просмотра статистики и выгрузки данных через CSV и REST API.
 
-## About Laravel
+## Параметры индивидуального варианта №2
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Код короткой ссылки:** 7 символов из алфавита `[A-Za-z0-9]` без `0, O, o, 1, l, I` (56 символов).
+- **Часовой пояс отображения:** `Europe/Moscow` (в базе данных все даты и время хранятся в UTC).
+- **Порог подозрительного прохождения:** `3` секунды на один вопрос.
+- **Дополнительная функция (B):** пароль на короткую ссылку (хранится хешем в БД; без верного пароля форма опроса не отображается и не принимается; после 5 неверных попыток с одного IP ввод блокируется на 10 минут).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Требования
 
-## Learning Laravel
+- PHP 8.2+ (проект тестировался на PHP 8.4)
+- Composer
+- MySQL 8.0+ (тестировалось на MySQL 8.4.8)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Установка и запуск
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. Клонируйте репозиторий и перейдите в директорию проекта:
+   ```bash
+   git clone https://github.com/yuukkaa/admin-polls.git
+   cd admin-polls
+   ```
 
-## Agentic Development
+2. Установите зависимости PHP:
+   ```bash
+   composer install
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+3. Скопируйте файл конфигурации и настройте подключение к MySQL:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Укажите в `.env` параметры вашей базы данных (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
+   Также создайте отдельную тестовую базу данных (по умолчанию `admin_polls_test` в `phpunit.xml`).
 
-```bash
-composer require laravel/boost --dev
+4. Выполните миграции и заполнение начальными данными из папки `media/`:
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
 
-php artisan boost:install
-```
+5. Запустите встроенный сервер разработки:
+   ```bash
+   php artisan serve
+   ```
+   После запуска админ-панель будет доступна по адресу: `http://127.0.0.1:8000/admin`.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Учётные записи по умолчанию
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Роль | Логин | Пароль | Права |
+|---|---|---|---|
+| Администратор | `admin` | `toor` | Полный доступ ко всем разделам |
+| Аналитик | `analyst` | `an@lyst-2026` | Только просмотр опросов, ответов, статистики, журнала действий и экспорт CSV |
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Фиксированные маршруты
 
-## Security Vulnerabilities
+| Метод | URL | Назначение |
+|---|---|---|
+| `GET` | `/admin/login` | Форма входа |
+| `POST` | `/admin/login` | Вход |
+| `POST` | `/admin/logout` | Выход |
+| `GET` | `/{code}` | Публичная страница опроса |
+| `POST` | `/{code}` | Отправка ответов |
+| `POST` | `/{code}/unlock` | Проверка пароля короткой ссылки (вариант №2) |
+| `GET` | `/admin/polls/{poll}/responses/export` | Потоковый экспорт ответов в CSV |
+| `GET` | `/api/polls/{poll}/stats` | REST API статистики (Bearer-токен) |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Полезные команды
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Запуск всех тестов (на тестовой БД MySQL):
+  ```bash
+  php artisan test
+  ```
+- Генерация случайных прохождений для нагрузочного тестирования CSV-экспорта:
+  ```bash
+  php artisan polls:fake-responses {poll_id} {count}
+  ```
+- Форматирование PHP-кода:
+  ```bash
+  php vendor/bin/pint
+  ```
+
+---
+
+## Дополнительные материалы в репозитории
+
+- `db-dump.sql` — дамп чистой базы данных после `php artisan migrate:fresh --seed`.
+- `ERD_scheme.png` — схема базы данных, соответствующая миграциям.
+- `DECISIONS.md` — описание ключевых архитектурных решений.
+- `AI_USAGE.md` — отчёт об использовании ИИ-ассистентов и исправленных ошибках.
