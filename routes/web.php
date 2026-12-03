@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,5 +20,6 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
     Route::middleware('auth')->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
     });
 });
