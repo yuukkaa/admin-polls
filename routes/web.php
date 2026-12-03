@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ApiTokenController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -52,6 +53,10 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/polls/{poll}/responses/export', [ResponseController::class, 'export'])->name('polls.responses.export');
         Route::post('/responses/{response}/toggle-exclude', [ResponseController::class, 'toggleExclude'])->name('responses.toggle-exclude');
         Route::get('/polls/{poll}/stats', [StatsController::class, 'show'])->name('polls.stats');
+
+        Route::get('/tokens', [ApiTokenController::class, 'index'])->name('tokens.index');
+        Route::post('/tokens', [ApiTokenController::class, 'store'])->name('tokens.store');
+        Route::post('/tokens/{token}/revoke', [ApiTokenController::class, 'revoke'])->name('tokens.revoke');
     });
 });
 

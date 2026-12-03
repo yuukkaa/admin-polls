@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\PollStatsApiController;
 use Illuminate\Support\Facades\Route;
 
-// API routes will be registered here
+Route::middleware('api.token')->group(function (): void {
+    Route::get('/polls/{poll}/stats', [PollStatsApiController::class, 'show'])
+        ->whereNumber('poll')
+        ->name('api.polls.stats');
+});
