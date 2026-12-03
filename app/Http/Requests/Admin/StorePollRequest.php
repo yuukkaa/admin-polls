@@ -35,6 +35,7 @@ class StorePollRequest extends FormRequest
             'questions.*.max_choices' => ['nullable', 'integer', 'min:1', 'max:6'],
             'questions.*.scale_max' => ['nullable', 'integer'],
             'questions.*.options' => ['nullable', 'array'],
+            'questions.*.options.*.text' => ['nullable', 'string', 'max:128'],
         ];
     }
 

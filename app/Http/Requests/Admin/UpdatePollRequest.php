@@ -40,6 +40,7 @@ class UpdatePollRequest extends FormRequest
             'questions.*.scale_max' => ['nullable', 'integer'],
             'questions.*.options' => ['nullable', 'array'],
             'questions.*.options.*.id' => ['nullable', 'integer'],
+            'questions.*.options.*.text' => ['nullable', 'string', 'max:128'],
         ];
     }
 
@@ -112,6 +113,7 @@ class UpdatePollRequest extends FormRequest
 
             if (! $existingQ || isset($seenQuestionIds[$qId])) {
                 $validator->errors()->add("questions.{$qIndex}", 'В опубликованном или закрытом опросе нельзя добавлять или удалять вопросы.');
+
                 continue;
             }
             $seenQuestionIds[$qId] = true;
@@ -150,6 +152,7 @@ class UpdatePollRequest extends FormRequest
 
                 if (count($submittedOptions) !== $existingOptions->count()) {
                     $validator->errors()->add("questions.{$qIndex}.options", 'В опубликованном или закрытом опросе нельзя добавлять или удалять варианты ответа.');
+
                     continue;
                 }
 
