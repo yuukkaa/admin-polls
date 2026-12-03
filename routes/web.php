@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PollController;
+use App\Http\Controllers\Admin\ShortLinkController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -38,5 +39,10 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::delete('/polls/{poll}', [PollController::class, 'destroy'])->name('polls.destroy');
         Route::post('/polls/{poll}/copy', [PollController::class, 'copy'])->name('polls.copy');
         Route::post('/polls/{poll}/status', [PollController::class, 'changeStatus'])->name('polls.status');
+
+        Route::get('/polls/{poll}/links', [ShortLinkController::class, 'index'])->name('polls.links.index');
+        Route::post('/polls/{poll}/links', [ShortLinkController::class, 'store'])->name('polls.links.store');
+        Route::post('/links/{link}/toggle', [ShortLinkController::class, 'toggle'])->name('links.toggle');
+        Route::delete('/links/{link}', [ShortLinkController::class, 'destroy'])->name('links.destroy');
     });
 });
