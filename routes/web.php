@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PollController;
+use App\Http\Controllers\Admin\ResponseController;
 use App\Http\Controllers\Admin\ShortLinkController;
 use App\Http\Controllers\PublicPollController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,10 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('/polls/{poll}/links', [ShortLinkController::class, 'store'])->name('polls.links.store');
         Route::post('/links/{link}/toggle', [ShortLinkController::class, 'toggle'])->name('links.toggle');
         Route::delete('/links/{link}', [ShortLinkController::class, 'destroy'])->name('links.destroy');
+
+        Route::get('/polls/{poll}/responses', [ResponseController::class, 'index'])->name('polls.responses.index');
+        Route::get('/polls/{poll}/responses/export', [ResponseController::class, 'export'])->name('polls.responses.export');
+        Route::post('/responses/{response}/toggle-exclude', [ResponseController::class, 'toggleExclude'])->name('responses.toggle-exclude');
     });
 });
 
