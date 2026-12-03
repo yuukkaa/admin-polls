@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PollController;
 use App\Http\Controllers\Admin\ShortLinkController;
+use App\Http\Controllers\PublicPollController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -46,3 +47,16 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::delete('/links/{link}', [ShortLinkController::class, 'destroy'])->name('links.destroy');
     });
 });
+
+Route::get('/{code}/thanks', [PublicPollController::class, 'thanks'])
+    ->where('code', '(?!admin$|api$|up$)[A-Za-z0-9_-]+')
+    ->name('public.poll.thanks');
+Route::post('/{code}/unlock', [PublicPollController::class, 'unlock'])
+    ->where('code', '(?!admin$|api$|up$)[A-Za-z0-9_-]+')
+    ->name('public.poll.unlock');
+Route::get('/{code}', [PublicPollController::class, 'show'])
+    ->where('code', '(?!admin$|api$|up$)[A-Za-z0-9_-]+')
+    ->name('public.poll.show');
+Route::post('/{code}', [PublicPollController::class, 'submit'])
+    ->where('code', '(?!admin$|api$|up$)[A-Za-z0-9_-]+')
+    ->name('public.poll.submit');
