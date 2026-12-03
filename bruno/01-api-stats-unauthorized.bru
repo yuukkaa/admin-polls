@@ -1,0 +1,25 @@
+meta {
+  name: 01 - API Stats Unauthorized (401)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/polls/{{pollId}}/stats
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("returns 401 when Bearer token is missing", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

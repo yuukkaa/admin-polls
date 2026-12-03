@@ -1,0 +1,23 @@
+meta {
+  name: 06 - Public Poll Open (200)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/{{shortCode}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("renders public poll form", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = String(res.getBody());
+    expect(body).to.include("Завершить опрос");
+  });
+}

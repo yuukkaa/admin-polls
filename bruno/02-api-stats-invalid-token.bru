@@ -1,0 +1,29 @@
+meta {
+  name: 02 - API Stats Invalid Token (401)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/polls/{{pollId}}/stats
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: invalid-or-revoked-token
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("returns 401 for invalid or revoked Bearer token", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

@@ -1,0 +1,43 @@
+meta {
+  name: 03 - API Stats Success (200)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/polls/{{pollId}}/stats
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.poll.id: isNumber
+  res.body.poll.title: isString
+  res.body.poll.status: isString
+  res.body.poll.responses_count: isNumber
+  res.body.questions: isArray
+}
+
+tests {
+  test("returns 200 and exact JSON structure", function () {
+    expect(res.getStatus()).to.equal(200);
+    const data = res.getBody();
+    expect(data).to.have.property("poll");
+    expect(data.poll).to.have.all.keys("id", "title", "status", "responses_count");
+    expect(data).to.have.property("questions");
+    expect(data.questions).to.be.an("array");
+    if (data.questions.length > 0) {
+      const q = data.questions[0];
+      expect(q).to.include.keys("id", "type", "text", "answered");
+    }
+  });
+}

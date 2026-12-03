@@ -1,0 +1,29 @@
+meta {
+  name: 04 - API Stats Poll Not Found (404)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/polls/{{nonExistentPollId}}/stats
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{apiToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+tests {
+  test("returns 404 when poll does not exist or is soft-deleted", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

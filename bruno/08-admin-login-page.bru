@@ -1,0 +1,23 @@
+meta {
+  name: 08 - Admin Login Page (200)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/admin/login
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("renders admin login form", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = String(res.getBody());
+    expect(body).to.include("Вход в админ-панель");
+  });
+}
